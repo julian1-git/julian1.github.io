@@ -1,0 +1,1070 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A&D-TECH - Vitrine Technologique</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #000;
+            color: #fff;
+            line-height: 1.6;
+        }
+
+        /* En-tête */
+        .header {
+            background: linear-gradient(135deg, #1a1a1a 0%, #333 100%);
+            padding: 1rem 0;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.6);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            font-size: 2rem;
+            font-weight: bold;
+            color: #00d4ff;
+            text-shadow: 0 2px 10px rgba(0, 212, 255, 0.3);
+        }
+
+        .logo svg {
+            margin-right: 0.8rem;
+            filter: drop-shadow(0 2px 10px rgba(0, 212, 255, 0.3));
+        }
+
+        .nav {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-btn {
+            background: transparent;
+            border: 2px solid transparent;
+            color: #fff;
+            cursor: pointer;
+            padding: 0.7rem 1.5rem;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .nav-btn:hover, .nav-btn.active {
+            background: #00d4ff;
+            color: #000;
+            border-color: #00d4ff;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 212, 255, 0.4);
+        }
+
+        /* Barre de recherche */
+        .search-section {
+            background: linear-gradient(135deg, #111 0%, #222 100%);
+            padding: 1.5rem 0;
+            border-bottom: 2px solid #333;
+        }
+
+        .search-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .search-bar {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .search-input {
+            flex: 1;
+            padding: 1rem 1.5rem;
+            border: 2px solid #333;
+            border-radius: 10px;
+            background: #222;
+            color: #fff;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+        }
+
+        .search-input:focus {
+            border-color: #00d4ff;
+            outline: none;
+            box-shadow: 0 0 20px rgba(0, 212, 255, 0.3);
+        }
+
+        .search-input::placeholder {
+            color: #999;
+        }
+
+        .admin-toggle {
+            background: linear-gradient(135deg, #333 0%, #555 100%);
+            color: #fff;
+            border: 2px solid #555;
+            padding: 1rem 1.5rem;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .admin-toggle:hover, .admin-toggle.active {
+            background: linear-gradient(135deg, #ff6b6b 0%, #ff5252 100%);
+            border-color: #ff6b6b;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 107, 107, 0.4);
+        }
+
+        /* Contenu principal */
+        .main-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+            display: flex;
+            gap: 2rem;
+        }
+
+        /* Barre latérale */
+        .sidebar {
+            width: 280px;
+            background: linear-gradient(135deg, #111 0%, #1a1a1a 100%);
+            border-radius: 15px;
+            padding: 2rem;
+            height: fit-content;
+            border: 2px solid #333;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        .sidebar h3 {
+            color: #00d4ff;
+            margin-bottom: 1.5rem;
+            font-size: 1.4rem;
+            text-align: center;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .category-list {
+            list-style: none;
+        }
+
+        .category-item {
+            padding: 1rem;
+            cursor: pointer;
+            border-bottom: 1px solid #333;
+            transition: all 0.3s ease;
+            border-radius: 8px;
+            margin-bottom: 0.5rem;
+        }
+
+        .category-item:hover, .category-item.active {
+            color: #00d4ff;
+            background: rgba(0, 212, 255, 0.1);
+            transform: translateX(10px);
+            border-color: #00d4ff;
+        }
+
+        /* Zone de contenu */
+        .content-area {
+            flex: 1;
+            background: #fff;
+            color: #000;
+            border-radius: 15px;
+            padding: 2.5rem;
+            min-height: 700px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+        }
+
+        /* Grille d'articles */
+        .items-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 2rem;
+            margin-top: 1.5rem;
+        }
+
+        .item-card {
+            border: 2px solid #e0e0e0;
+            border-radius: 15px;
+            padding: 1.5rem;
+            background: #f9f9f9;
+            transition: all 0.3s ease;
+            overflow: hidden;
+        }
+
+        .item-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+            border-color: #00d4ff;
+        }
+
+        .item-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 10px;
+            margin-bottom: 1rem;
+            border: 1px solid #ddd;
+        }
+
+        .item-image-placeholder {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(135deg, #e0e0e0 0%, #f5f5f5 100%);
+            border-radius: 10px;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #999;
+            font-size: 1.1rem;
+            border: 2px dashed #ccc;
+        }
+
+        .item-title {
+            font-size: 1.3rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+            color: #222;
+        }
+
+        .item-category {
+            color: #666;
+            font-size: 0.95rem;
+            margin-bottom: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            font-weight: 600;
+        }
+
+        .item-description {
+            color: #555;
+            margin-bottom: 1.2rem;
+            line-height: 1.6;
+        }
+
+        .item-price {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #00d4ff;
+            margin-bottom: 1.2rem;
+        }
+
+        .item-actions {
+            display: flex;
+            gap: 0.8rem;
+        }
+
+        .btn {
+            padding: 0.7rem 1.2rem;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .btn-edit {
+            background: linear-gradient(135deg, #ffa500 0%, #ff8c00 100%);
+            color: #fff;
+        }
+
+        .btn-edit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 165, 0, 0.4);
+        }
+
+        .btn-delete {
+            background: linear-gradient(135deg, #ff4757 0%, #ff3838 100%);
+            color: #fff;
+        }
+
+        .btn-delete:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 71, 87, 0.4);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #00d4ff 0%, #00b8d4 100%);
+            color: #000;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 212, 255, 0.4);
+        }
+
+        /* Formulaire d'ajout d'article */
+        .add-item-form {
+            background: linear-gradient(135deg, #f9f9f9 0%, #f0f0f0 100%);
+            border: 2px solid #ddd;
+            border-radius: 15px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.8rem;
+            font-weight: bold;
+            color: #333;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            border-color: #00d4ff;
+            outline: none;
+            box-shadow: 0 0 15px rgba(0, 212, 255, 0.2);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            height: 120px;
+        }
+
+        .image-upload-area {
+            border: 3px dashed #ccc;
+            border-radius: 10px;
+            padding: 2rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .image-upload-area:hover {
+            border-color: #00d4ff;
+            background: rgba(0, 212, 255, 0.05);
+        }
+
+        .image-upload-area.dragover {
+            border-color: #00d4ff;
+            background: rgba(0, 212, 255, 0.1);
+        }
+
+        /* Pages À propos et Contact */
+        .page-content {
+            max-width: 800px;
+            margin: 0 auto;
+            line-height: 1.8;
+        }
+
+        .page-content h2 {
+            color: #00d4ff;
+            margin-bottom: 2rem;
+            font-size: 2.5rem;
+            text-align: center;
+        }
+
+        .page-content p {
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+        }
+
+        .whatsapp-contact {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            background: linear-gradient(135deg, #25d366 0%, #22c55e 100%);
+            color: #fff;
+            padding: 1.5rem;
+            border-radius: 15px;
+            margin-bottom: 1.5rem;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 20px rgba(37, 211, 102, 0.3);
+        }
+
+        .whatsapp-contact:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(37, 211, 102, 0.4);
+            color: #fff;
+            text-decoration: none;
+        }
+
+        /* Éléments cachés */
+        .hidden {
+            display: none;
+        }
+
+        /* Message aucun résultat */
+        .no-results {
+            text-align: center;
+            color: #666;
+            font-style: italic;
+            margin-top: 3rem;
+            font-size: 1.2rem;
+        }
+
+        /* Image de prévisualisation */
+        .preview-image {
+            width: 100%;
+            max-width: 200px;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 10px;
+            margin-top: 1rem;
+            border: 2px solid #ddd;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .main-content {
+                flex-direction: column;
+                padding: 1rem;
+            }
+
+            .sidebar {
+                width: 100%;
+            }
+
+            .header-content {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .nav {
+                gap: 1rem;
+            }
+
+            .search-bar {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .items-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .logo {
+                font-size: 1.5rem;
+            }
+
+            .page-content h2 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- En-tête -->
+    <header class="header">
+        <div class="header-content">
+            <div class="logo">
+                <svg width="40" height="40" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 2L2 7L12 12L22 7L12 2Z" opacity="0.8"/>
+                    <path d="M2 17L12 22L22 17" opacity="0.6"/>
+                    <path d="M2 12L12 17L22 12" opacity="0.4"/>
+                    <circle cx="12" cy="12" r="2" opacity="1"/>
+                </svg>
+                A&D-TECH
+            </div>
+            <nav class="nav">
+                <button class="nav-btn active" onclick="showPage('home')">Accueil</button>
+                <button class="nav-btn" onclick="showPage('about')">À Propos</button>
+                <button class="nav-btn" onclick="showPage('contact')">Contact</button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Section de recherche -->
+    <section class="search-section">
+        <div class="search-content">
+            <div class="search-bar">
+                <input type="text" class="search-input" placeholder="Rechercher un article..." id="searchInput">
+                <button class="admin-toggle" onclick="toggleAdminMode()">Mode Admin</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contenu principal -->
+    <main class="main-content">
+        <aside class="sidebar">
+            <h3>Catégories</h3>
+            <ul class="category-list" id="categoryList">
+                <li class="category-item active" onclick="filterByCategory('all')">Tous les Articles</li>
+            </ul>
+        </aside>
+
+        <div class="content-area">
+            <!-- Page d'accueil -->
+            <div id="homePage">
+                <!-- Formulaire d'ajout d'article (Admin uniquement) -->
+                <div id="addItemForm" class="add-item-form hidden">
+                    <h3>Ajouter un Nouvel Article</h3>
+                    <form id="itemForm">
+                        <div class="form-group">
+                            <label for="itemName">Nom de l'Article</label>
+                            <input type="text" id="itemName" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="itemCategory">Catégorie</label>
+                            <select id="itemCategory" required>
+                                <option value="">Sélectionner une Catégorie</option>
+                                <option value="Électronique">Électronique</option>
+                                <option value="Ordinateurs">Ordinateurs</option>
+                                <option value="Mobile">Mobile</option>
+                                <option value="Accessoires">Accessoires</option>
+                                <option value="Logiciels">Logiciels</option>
+                                <option value="Gaming">Gaming</option>
+                                <option value="Audio">Audio</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="itemDescription">Description</label>
+                            <textarea id="itemDescription" required></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label for="itemPrice">Prix (€)</label>
+                            <input type="number" id="itemPrice" step="0.01" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="itemImage">Image de l'Article</label>
+                            <div class="image-upload-area" onclick="document.getElementById('itemImageInput').click()">
+                                <input type="file" id="itemImageInput" accept="image/*" style="display: none;" onchange="handleImageUpload(this)">
+                                <p>Cliquez ici pour ajouter une image ou glissez-la ici</p>
+                                <img id="previewImage" class="preview-image hidden" alt="Aperçu">
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Ajouter l'Article</button>
+                        <button type="button" class="btn" onclick="cancelEdit()">Annuler</button>
+                    </form>
+                </div>
+
+                <!-- Affichage des articles -->
+                <div id="itemsContainer">
+                    <h2>Articles en Vedette</h2>
+                    <div class="items-grid" id="itemsGrid">
+                        <!-- Les articles seront affichés ici -->
+                    </div>
+                    <div id="noResults" class="no-results hidden">Aucun article trouvé correspondant à votre recherche.</div>
+                </div>
+            </div>
+
+            <!-- Page À propos -->
+            <div id="aboutPage" class="page-content hidden">
+                <h2>À Propos d'A&D-TECH</h2>
+                <p>Bienvenue sur A&D-TECH, votre destination de référence pour les solutions technologiques de pointe et les produits innovants. Nous nous spécialisons dans la fourniture d'électronique de haute qualité, de matériel informatique, d'appareils mobiles et d'accessoires technologiques pour répondre à tous vos besoins numériques.</p>
+                
+                <p>Notre mission est de combler le fossé entre la technologie avancée et les utilisateurs du quotidien, en rendant les solutions technologiques sophistiquées accessibles et abordables pour tous. Que vous soyez un passionné de technologie, un professionnel à la recherche d'équipements fiables, ou quelqu'un cherchant les derniers gadgets, A&D-TECH a quelque chose pour vous.</p>
+                
+                <p>Fondée avec une passion pour l'innovation et l'excellence, nous sélectionnons soigneusement nos produits pour nous assurer d'offrir uniquement le meilleur en termes de qualité, de performance et de valeur. Notre équipe d'experts en technologie se consacre à vous aider à trouver la solution parfaite pour vos besoins spécifiques.</p>
+                
+                <p>Chez A&D-TECH, nous croyons que la technologie devrait améliorer votre vie, pas la compliquer. C'est pourquoi nous nous concentrons sur des produits conviviaux, un support complet et des prix compétitifs pour offrir une expérience exceptionnelle de la navigation à l'achat et au-delà.</p>
+                
+                <p>Notre engagement envers la satisfaction client et notre expertise technique font de nous le partenaire idéal pour tous vos projets technologiques. Explorez notre gamme de produits et découvrez comment A&D-TECH peut transformer votre expérience numérique.</p>
+            </div>
+
+            <!-- Page Contact -->
+            <div id="contactPage" class="page-content hidden">
+                <h2>Contactez-Nous</h2>
+                <p>Entrez en contact avec A&D-TECH pour toute demande, support, ou pour discuter de vos besoins technologiques. Nous sommes là pour vous aider à trouver les solutions technologiques parfaites.</p>
+                
+                <h3 style="color: #00d4ff; margin-top: 3rem; margin-bottom: 1.5rem; font-size: 1.5rem;">Contacts WhatsApp</h3>
+                
+                <a href="https://wa.me/237699433659" class="whatsapp-contact" target="_blank">
+                    <svg width="32" height="32" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893A11.821 11.821 0 0020.89 3.215"/>
+                    </svg>
+                    <div>
+                        <strong>Ventes & Demandes Générales</strong><br>
+                        +237 6 99 43 36 59
+                    </div>
+                </a>
+
+                <a href="https://wa.me/237689280387" class="whatsapp-contact" target="_blank">
+                    <svg width="32" height="32" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893A11.821 11.821 0 0020.89 3.215"/>
+                    </svg>
+                    <div>
+                        <strong>Support Technique</strong><br>
+                        +237 6 89 28 03 87
+                    </div>
+                </a>
+
+                <p style="margin-top: 2rem; font-size: 1.1rem;">Cliquez sur l'un des numéros WhatsApp ci-dessus pour commencer une conversation avec notre équipe. Nous sommes disponibles du lundi au samedi, de 9h à 20h.</p>
+                
+                <p style="margin-top: 1.5rem; color: #666;">Notre équipe de support est formée pour vous aider avec tous vos besoins technologiques. N'hésitez pas à nous contacter pour des conseils, des devis personnalisés ou toute question technique.</p>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // État de l'application
+        let items = [];
+        let categories = new Set(['Électronique', 'Ordinateurs', 'Mobile', 'Accessoires', 'Logiciels', 'Gaming', 'Audio']);
+        let isAdminMode = false;
+        let editingItemId = null;
+        let currentCategory = 'all';
+
+        // Initialiser l'application
+        function init() {
+            // Ajouter des articles d'exemple avec images
+            const sampleItems = [
+                {
+                    id: 1,
+                    name: 'Ordinateur Portable Gaming',
+                    category: 'Ordinateurs',
+                    description: 'Ordinateur portable haute performance avec carte graphique RTX, parfait pour le gaming et le travail professionnel. Écran 15.6" Full HD, processeur Intel i7, 16GB RAM.',
+                    price: 1299.99,
+                    image: 'data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzIwIiBoZWlnaHQ9IjIwMCIgdmlld0JveD0iMCAwIDMyMCAyMDAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PHJlY3Qgd2lkdGg9IjMyMCIgaGVpZ2h0PSIyMDAiIGZpbGw9IiNmMGYwZjAiLz48cmVjdCB4PSIyMCIgeT0iMjAiIHdpZHRoPSIyODAiIGhlaWdodD0iMTYwIiByeD0iMTAiIGZpbGw9IiMzMzMiLz48cmVjdCB4PSIzMCIgeT0iMzAiIHdpZHRoPSIyNjAiIGhlaWdodD0iMTQwIiBmaWxsPSIjMDAwIi8+PHRleHQgeD0iMTYwIiB5PSIxMTAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiMwMGQ0ZmYiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxNiI+TGFwdG9wIEdhbWluZzwvdGV4dD48L3N2Zz4='
+                },
+                {
+                    id: 2,
+                    name: 'Casque Audio Sans Fil',
+                    category: 'Audio',
+                    description: 'Casque premium sans fil avec réduction de bruit active et autonomie de 30 heures. Qualité sonore exceptionnelle pour la musique et les appels.',
+                    price: 299.99,
+                    image: 'data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzIwIiBoZWlnaHQ9IjIwMCIgdmlld0JveD0iMCAwIDMyMCAyMDAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PHJlY3Qgd2lkdGg9IjMyMCIgaGVpZ2h0PSIyMDAiIGZpbGw9IiNmOWY5ZjkiLz48Y2lyY2xlIGN4PSIxMDAiIGN5PSIxMDAiIHI9IjQwIiBmaWxsPSIjMzMzIi8+PGNpcmNsZSBjeD0iMjIwIiBjeT0iMTAwIiByPSI0MCIgZmlsbD0iIzMzMyIvPjxwYXRoIGQ9Ik0xNDAgNjBRMTYwIDQwIDE4MCA2MCIgc3Ryb2tlPSIjMzMzIiBzdHJva2Utd2lkdGg9IjgiIGZpbGw9Im5vbmUiLz48dGV4dCB4PSIxNjAiIHk9IjE3MCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iIzMzMyIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjE0Ij5DYXNxdWUgQXVkaW88L3RleHQ+PC9zdmc+'
+                },
+                {
+                    id: 3,
+                    name: 'Smartphone Haut de Gamme',
+                    category: 'Mobile',
+                    description: 'Dernier smartphone flagship avec système de caméra avancé et connectivité 5G. Écran OLED 6.7", processeur ultra-rapide, 256GB de stockage.',
+                    price: 899.99,
+                    image: 'data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzIwIiBoZWlnaHQ9IjIwMCIgdmlld0JveD0iMCAwIDMyMCAyMDAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PHJlY3Qgd2lkdGg9IjMyMCIgaGVpZ2h0PSIyMDAiIGZpbGw9IiNmNWY1ZjUiLz48cmVjdCB4PSIxMjAiIHk9IjMwIiB3aWR0aD0iODAiIGhlaWdodD0iMTQwIiByeD0iMTAiIGZpbGw9IiMzMzMiLz48cmVjdCB4PSIxMjUiIHk9IjQwIiB3aWR0aD0iNzAiIGhlaWdodD0iMTIwIiBmaWxsPSIjMDBkNGZmIi8+PHJlY3QgeD0iMTQ1IiB5PSIzNSIgd2lkdGg9IjMwIiBoZWlnaHQ9IjUiIHJ4PSIzIiBmaWxsPSIjNjY2Ii8+PHRleHQgeD0iMTYwIiB5PSIxODUiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiMzMzMiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxNCI+U21hcnRwaG9uZTwvdGV4dD48L3N2Zz4='
+                },
+                {
+                    id: 4,
+                    name: 'Tablette Graphique Professionnelle',
+                    category: 'Accessoires',
+                    description: 'Tablette graphique haute précision pour designers et artistes. Stylet à 8192 niveaux de pression, surface active 10"x6".',
+                    price: 199.99,
+                    image: 'data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzIwIiBoZWlnaHQ9IjIwMCIgdmlld0JveD0iMCAwIDMyMCAyMDAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PHJlY3Qgd2lkdGg9IjMyMCIgaGVpZ2h0PSIyMDAiIGZpbGw9IiNmOWY5ZjkiLz48cmVjdCB4PSI0MCIgeT0iNDAiIHdpZHRoPSIyNDAiIGhlaWdodD0iMTIwIiByeD0iOCIgZmlsbD0iIzMzMyIvPjxyZWN0IHg9IjUwIiB5PSI1MCIgd2lkdGg9IjIyMCIgaGVpZ2h0PSIxMDAiIGZpbGw9IiNmNWY1ZjUiLz48bGluZSB4MT0iMjUwIiB5MT0iNjAiIHgyPSIyOTAiIHkyPSIxMDAiIHN0cm9rZT0iIzMzMyIgc3Ryb2tlLXdpZHRoPSIzIi8+PHRleHQgeD0iMTYwIiB5PSIxODUiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiMzMzMiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxNCI+VGFibGV0dGUgR3JhcGhpcXVlPC90ZXh0Pjwvc3ZnPg=='
+                }
+            ];
+
+            items = [...sampleItems];
+            updateCategoryList();
+            displayItems();
+            setupEventListeners();
+        }
+
+        // Configuration des écouteurs d'événements
+        function setupEventListeners() {
+            const searchInput = document.getElementById('searchInput');
+            const itemForm = document.getElementById('itemForm');
+            const imageUploadArea = document.querySelector('.image-upload-area');
+
+            searchInput.addEventListener('input', handleSearch);
+            itemForm.addEventListener('submit', handleFormSubmit);
+            
+            // Gestion du glisser-déposer pour les images
+            imageUploadArea.addEventListener('dragover', handleDragOver);
+            imageUploadArea.addEventListener('drop', handleDrop);
+            imageUploadArea.addEventListener('dragleave', handleDragLeave);
+        }
+
+        // Gestion de la recherche
+        function handleSearch() {
+            const query = document.getElementById('searchInput').value.toLowerCase();
+            displayItems(query);
+        }
+
+        // Basculer le mode admin
+        /*function toggleAdminMode() {
+            isAdminMode = !isAdminMode;
+            const adminToggle = document.querySelector('.admin-toggle');
+            const addItemForm = document.getElementById('addItemForm');
+
+            if (isAdminMode) {
+                adminToggle.classList.add('active');
+                adminToggle.textContent = 'Quitter Admin';
+                addItemForm.classList.remove('hidden');
+            } else {
+                adminToggle.classList.remove('active');
+                adminToggle.textContent = 'Mode Admin';
+                addItemForm.classList.add('hidden');
+                cancelEdit();
+            }
+            displayItems();
+        }*/
+       const ADMIN_PASSWORD = "107berault"; // CHANGEZ CE MOT DE PASSE
+    let isAdminAuthenticated = false;
+    let adminAttempts = 0;
+    const MAX_ATTEMPTS = 3;
+
+// Fonction pour basculer le mode admin avec authentification
+function toggleAdminMode() {
+    if (!isAdminAuthenticated) {
+        // Vérifier si l'utilisateur n'a pas dépassé le nombre de tentatives
+        if (adminAttempts >= MAX_ATTEMPTS) {
+            alert("Trop de tentatives échouées. Accès bloqué temporairement.");
+            return;
+        }
+
+        // Demander le mot de passe
+        const enteredPassword = prompt("Entrez le mot de passe administrateur :");
+        
+        if (enteredPassword === null) {
+            return; // L'utilisateur a annulé
+        }
+
+        if (enteredPassword === ADMIN_PASSWORD) {
+            isAdminAuthenticated = true;
+            adminAttempts = 0; // Réinitialiser les tentatives
+        } else {
+            adminAttempts++;
+            alert(`Mot de passe incorrect. Tentatives restantes : ${MAX_ATTEMPTS - adminAttempts}`);
+            return;
+        }
+    }
+
+    // Basculer le mode admin
+    isAdminMode = !isAdminMode;
+    const adminToggle = document.querySelector('.admin-toggle');
+    const addItemForm = document.getElementById('addItemForm');
+
+    if (isAdminMode) {
+        adminToggle.classList.add('active');
+        adminToggle.textContent = 'Quitter Admin';
+        addItemForm.classList.remove('hidden');
+    } else {
+        adminToggle.classList.remove('active');
+        adminToggle.textContent = 'Mode Admin';
+        addItemForm.classList.add('hidden');
+        isAdminAuthenticated = false; // Déconnecter quand on quitte le mode admin
+        cancelEdit();
+    }
+    displayItems();
+}
+
+// Fonction pour changer le mot de passe admin (à utiliser depuis la console du navigateur)
+function changeAdminPassword(newPassword) {
+    if (isAdminAuthenticated && newPassword.length >= 8) {
+        // En production, ceci devrait être fait côté serveur
+        console.log("Mot de passe changé avec succès (simulation)");
+        return true;
+    }
+    console.log("Non autorisé ou mot de passe trop court");
+    return false;
+}
+
+// Fonction de déconnexion automatique après inactivité
+let adminTimeout;
+function resetAdminTimeout() {
+    if (isAdminMode && isAdminAuthenticated) {
+        clearTimeout(adminTimeout);
+        adminTimeout = setTimeout(() => {
+            if (confirm("Session admin expirée. Vous allez être déconnecté.")) {
+                toggleAdminMode(); // Cela va déconnecter l'admin
+            }
+        }, 300000); // 5 minutes d'inactivité
+    }
+}
+
+// Surveiller l'activité en mode admin
+//document.addEventListener('click', resetAdminTimeout);
+//document.addEventListener('keypress', resetAdminTimeout
+
+        // Afficher différentes pages
+    function showPage(page) {
+            // Masquer toutes les pages
+            document.getElementById('homePage').classList.add('hidden');
+            document.getElementById('aboutPage').classList.add('hidden');
+            document.getElementById('contactPage').classList.add('hidden');
+
+            // Afficher la page sélectionnée
+            document.getElementById(page + 'Page').classList.remove('hidden');
+
+            // Mettre à jour le bouton de navigation actif
+            document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+        }
+
+        // Filtrer les articles par catégorie
+        function filterByCategory(category) {
+            currentCategory = category;
+            
+            // Mettre à jour la catégorie active dans la barre latérale
+            document.querySelectorAll('.category-item').forEach(item => item.classList.remove('active'));
+            event.target.classList.add('active');
+
+            displayItems();
+        }
+
+        // Mettre à jour la liste des catégories
+        function updateCategoryList() {
+            const categoryList = document.getElementById('categoryList');
+            
+            // Effacer les catégories existantes (sauf "Tous les Articles")
+            const allItemsElement = categoryList.querySelector('.category-item');
+            categoryList.innerHTML = '';
+            categoryList.appendChild(allItemsElement);
+
+            // Ajouter les catégories qui ont des articles
+            const usedCategories = [...new Set(items.map(item => item.category))];
+            usedCategories.forEach(category => {
+                const li = document.createElement('li');
+                li.className = 'category-item';
+                li.textContent = category;
+                li.onclick = () => filterByCategory(category);
+                categoryList.appendChild(li);
+            });
+        }
+
+        // Afficher les articles
+        function displayItems(searchQuery = '') {
+            const itemsGrid = document.getElementById('itemsGrid');
+            const noResults = document.getElementById('noResults');
+            
+            let filteredItems = items;
+
+            // Filtrer par catégorie
+            if (currentCategory !== 'all') {
+                filteredItems = filteredItems.filter(item => item.category === currentCategory);
+            }
+
+            // Filtrer par requête de recherche
+            if (searchQuery) {
+                filteredItems = filteredItems.filter(item =>
+                    item.name.toLowerCase().includes(searchQuery) ||
+                    item.description.toLowerCase().includes(searchQuery) ||
+                    item.category.toLowerCase().includes(searchQuery)
+                );
+            }
+
+            // Effacer la grille
+            itemsGrid.innerHTML = '';
+
+            if (filteredItems.length === 0) {
+                noResults.classList.remove('hidden');
+                return;
+            }
+
+            noResults.classList.add('hidden');
+
+            // Créer les cartes d'articles
+            filteredItems.forEach(item => {
+                const itemCard = createItemCard(item);
+                itemsGrid.appendChild(itemCard);
+            });
+        }
+      
+        // Créer un élément carte d'article
+        /*function createItemCard(item) {
+            const card = document.createElement('div');
+            card.className = 'item-card';
+            
+            const imageElement = item.image ? 
+                `<img src="${item.image}" alt="${item.name}" class="item-image">` :
+                `<div class="item-image-placeholder">Pas d'image</div>`;
+            
+            const adminActions = isAdminMode ? `
+                <div class="item-actions">
+                    <button class="btn btn-edit" onclick="editItem(${item.id})">Modifier</button>
+                    <button class="btn btn-delete" onclick="deleteItem(${item.id})">Supprimer</button>
+                </div>
+            ` : '';
+
+            card.innerHTML = `
+                ${imageElement}
+                <div class="item-title">${item.name}</div>
+                <div class="item-category">${item.category}</div>
+                <div class="item-description">${item.description}</div>
+                <div class="item-price">${item.price.toFixed(2)} €</div>
+                ${adminActions}
+            `;
+
+            return card;
+        }*/
+        function createItemCard(item) {
+    const card = document.createElement('div');
+    card.className = 'item-card';
+    
+    const imageElement = item.image ? 
+        `<img src="${item.image}" alt="${item.name}" class="item-image">` :
+        `<div class="item-image-placeholder">Pas d'image</div>`;
+    
+    const adminActions = (isAdminMode && isAdminAuthenticated) ? `
+        <div class="item-actions">
+            <button class="btn btn-edit" onclick="editItem(${item.id})">Modifier</button>
+            <button class="btn btn-delete" onclick="deleteItem(${item.id})">Supprimer</button>
+        </div>
+    ` : '';
+
+    card.innerHTML = `
+        ${imageElement}
+        <div class="item-title">${item.name}</div>
+        <div class="item-category">${item.category}</div>
+        <div class="item-description">${item.description}</div>
+        <div class="item-price">${item.price.toFixed(2)} €</div>
+        ${adminActions}
+    `;
+
+    return card;
+    }
+
+        // Gestion de la soumission du formulaire
+        function handleFormSubmit(e) {
+            e.preventDefault();
+            
+            const formData = {
+                name: document.getElementById('itemName').value,
+                category: document.getElementById('itemCategory').value,
+                description: document.getElementById('itemDescription').value,
+                price: parseFloat(document.getElementById('itemPrice').value),
+                image: document.getElementById('previewImage').src || null
+            };
+
+            if (editingItemId) {
+                // Mettre à jour l'article existant
+                const itemIndex = items.findIndex(item => item.id === editingItemId);
+                items[itemIndex] = { ...items[itemIndex], ...formData };
+                editingItemId = null;
+            } else {
+                // Ajouter un nouvel article
+                const newItem = {
+                    id: Date.now(),
+                    ...formData
+                };
+                items.push(newItem);
+            }
+
+            // Réinitialiser le formulaire
+            document.getElementById('itemForm').reset();
+            document.getElementById('previewImage').classList.add('hidden');
+            
+            // Mettre à jour les affichages
+            updateCategoryList();
+            displayItems();
+            
+            // Mettre à jour le titre du formulaire
+            document.querySelector('#addItemForm h3').textContent = 'Ajouter un Nouvel Article';
+        }
+
+        // Gestion de l'upload d'image
+        function handleImageUpload(input) {
+            const file = input.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const previewImage = document.getElementById('previewImage');
+                    previewImage.src = e.target.result;
+                    previewImage.classList.remove('hidden');
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+
+        // Gestion du glisser-déposer
+        function handleDragOver(e) {
+            e.preventDefault();
+            e.currentTarget.classList.add('dragover');
+        }
+
+        function handleDragLeave(e) {
+            e.currentTarget.classList.remove('dragover');
+        }
+
+        function handleDrop(e) {
+            e.preventDefault();
+            e.currentTarget.classList.remove('dragover');
+            
+            const files = e.dataTransfer.files;
+            if (files.length > 0) {
+                const file = files[0];
+                if (file.type.startsWith('image/')) {
+                    const reader = new FileReader();
+                    reader.onload = function(e) {
+                        const previewImage = document.getElementById('previewImage');
+                        previewImage.src = e.target.result;
+                        previewImage.classList.remove('hidden');
+                    };
+                    reader.readAsDataURL(file);
+                }
+            }
+        }
+
+        // Modifier un article
+        function editItem(itemId) {
+            const item = items.find(item => item.id === itemId);
+            if (!item) return;
+
+            editingItemId = itemId;
+            
+            // Remplir le formulaire avec les données de l'article
+            document.getElementById('itemName').value = item.name;
+            document.getElementById('itemCategory').value = item.category;
+            document.getElementById('itemDescription').value = item.description;
+            document.getElementById('itemPrice').value = item.price;
+            
+            if (item.image) {
+                const previewImage = document.getElementById('previewImage');
+                previewImage.src = item.image;
+                previewImage.classList.remove('hidden');
+            }
+            
+            // Mettre à jour le titre du formulaire
+            document.querySelector('#addItemForm h3').textContent = 'Modifier l\'Article';
+            
+            // Faire défiler vers le formulaire
+            document.getElementById('addItemForm').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Annuler la modification
+        function cancelEdit() {
+            editingItemId = null;
+            document.getElementById('itemForm').reset();
+            document.getElementById('previewImage').classList.add('hidden');
+            document.querySelector('#addItemForm h3').textContent = 'Ajouter un Nouvel Article';
+        }
+
+        // Supprimer un article
+        function deleteItem(itemId) {
+            if (confirm('Êtes-vous sûr de vouloir supprimer cet article ?')) {
+                items = items.filter(item => item.id !== itemId);
+                updateCategoryList();
+                displayItems();
+            }
+        }
+
+        // Initialiser l'application au chargement de la page
+        document.addEventListener('DOMContentLoaded', init);
+    </script>
+</body>
+</html>
